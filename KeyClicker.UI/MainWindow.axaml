@@ -1,0 +1,110 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="520" d:DesignHeight="580"
+        x:Class="KeyClicker.UI.MainWindow"
+        Title="KeyClicker" Width="540" Height="600"
+        MinWidth="500" MinHeight="560"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource SolidBackgroundFillColorBaseBrush}"
+        TransparencyLevelHint="None">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,Auto,*" Margin="16">
+
+        <!-- Header -->
+        <DockPanel Grid.Row="0" Margin="0,0,0,14">
+            <TextBlock DockPanel.Dock="Left" Text="KeyClicker" FontSize="24" FontWeight="Bold"
+                       VerticalAlignment="Center"/>
+            <Border DockPanel.Dock="Right" CornerRadius="12" Padding="12,4" Background="#3A3A3A"
+                    VerticalAlignment="Center">
+                <TextBlock x:Name="StatusText" Text="Idle" FontWeight="SemiBold" Foreground="#CCCCCC"/>
+            </Border>
+        </DockPanel>
+
+        <!-- Settings -->
+        <Grid Grid.Row="1" ColumnDefinitions="110,*" RowDefinitions="Auto,Auto,Auto,Auto" Margin="0,0,0,12">
+            <TextBlock Grid.Row="0" Grid.Column="0" Text="Key" VerticalAlignment="Center"/>
+            <ComboBox x:Name="KeyCombo" Grid.Row="0" Grid.Column="1" IsEditable="True"
+                      SelectedIndex="0" Margin="0,4" HorizontalAlignment="Stretch">
+                <ComboBoxItem>space</ComboBoxItem>
+                <ComboBoxItem>Return</ComboBoxItem>
+                <ComboBoxItem>Tab</ComboBoxItem>
+                <ComboBoxItem>a</ComboBoxItem>
+                <ComboBoxItem>b</ComboBoxItem>
+                <ComboBoxItem>c</ComboBoxItem>
+                <ComboBoxItem>Escape</ComboBoxItem>
+                <ComboBoxItem>BackSpace</ComboBoxItem>
+                <ComboBoxItem>Delete</ComboBoxItem>
+                <ComboBoxItem>Home</ComboBoxItem>
+                <ComboBoxItem>End</ComboBoxItem>
+                <ComboBoxItem>Page_Up</ComboBoxItem>
+                <ComboBoxItem>Page_Down</ComboBoxItem>
+                <ComboBoxItem>Up</ComboBoxItem>
+                <ComboBoxItem>Down</ComboBoxItem>
+                <ComboBoxItem>Left</ComboBoxItem>
+                <ComboBoxItem>Right</ComboBoxItem>
+                <ComboBoxItem>F1</ComboBoxItem>
+                <ComboBoxItem>F2</ComboBoxItem>
+                <ComboBoxItem>F3</ComboBoxItem>
+                <ComboBoxItem>F4</ComboBoxItem>
+                <ComboBoxItem>F5</ComboBoxItem>
+                <ComboBoxItem>F6</ComboBoxItem>
+                <ComboBoxItem>F7</ComboBoxItem>
+                <ComboBoxItem>F8</ComboBoxItem>
+                <ComboBoxItem>F9</ComboBoxItem>
+                <ComboBoxItem>F10</ComboBoxItem>
+                <ComboBoxItem>F11</ComboBoxItem>
+                <ComboBoxItem>F12</ComboBoxItem>
+                <ComboBoxItem>shift</ComboBoxItem>
+                <ComboBoxItem>ctrl</ComboBoxItem>
+                <ComboBoxItem>alt</ComboBoxItem>
+                <ComboBoxItem>super</ComboBoxItem>
+            </ComboBox>
+
+            <TextBlock Grid.Row="1" Grid.Column="0" Text="Hold (ms)" VerticalAlignment="Center"/>
+            <NumericUpDown x:Name="HoldInput" Grid.Row="1" Grid.Column="1" Margin="0,4"
+                           Minimum="0" Maximum="60000" Increment="10" Value="50" FormatString="0"/>
+
+            <TextBlock Grid.Row="2" Grid.Column="0" Text="Interval (ms)" VerticalAlignment="Center"/>
+            <NumericUpDown x:Name="IntervalInput" Grid.Row="2" Grid.Column="1" Margin="0,4"
+                           Minimum="0" Maximum="3600000" Increment="50" Value="100" FormatString="0"/>
+
+            <TextBlock Grid.Row="3" Grid.Column="0" Text="Count" VerticalAlignment="Center"/>
+            <NumericUpDown x:Name="CountInput" Grid.Row="3" Grid.Column="1" Margin="0,4"
+                           Minimum="0" Maximum="100000000" Increment="1" Value="0" FormatString="0"
+                           PlaceholderText="0 = forever"/>
+        </Grid>
+
+        <!-- Controls -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="8" Margin="0,0,0,12">
+            <Button x:Name="StartButton" Content="Start" Classes="accent" MinWidth="90"
+                    Click="OnStartClick"/>
+            <Button x:Name="StopButton" Content="Stop" MinWidth="90" IsEnabled="False"
+                    Click="OnStopClick"/>
+            <TextBlock x:Name="ScriptPathText" VerticalAlignment="Center" Opacity="0.55"
+                       FontSize="11" TextTrimming="CharacterEllipsis"/>
+        </StackPanel>
+
+        <!-- Stats -->
+        <Grid Grid.Row="3" ColumnDefinitions="*,*,*" Margin="0,0,0,10">
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="Clicks" Opacity="0.6" FontSize="11"/>
+                <TextBlock x:Name="ClicksText" Text="0" FontSize="22" FontWeight="Bold"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1">
+                <TextBlock Text="Rate" Opacity="0.6" FontSize="11"/>
+                <TextBlock x:Name="RateText" Text="–" FontSize="22" FontWeight="Bold"/>
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+                <TextBlock Text="Elapsed" Opacity="0.6" FontSize="11"/>
+                <TextBlock x:Name="ElapsedText" Text="00:00:00" FontSize="22" FontWeight="Bold"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- Log -->
+        <TextBox x:Name="LogBox" Grid.Row="4" IsReadOnly="True" AcceptsReturn="True"
+                 TextWrapping="NoWrap" FontSize="12"
+                 FontFamily="Consolas,Menlo,DejaVu Sans Mono,monospace"/>
+    </Grid>
+</Window>

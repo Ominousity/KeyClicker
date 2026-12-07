@@ -1,0 +1,4 @@
+# .NET build output
+KeyClicker.UI/bin/
+KeyClicker.UI/obj/
+KeyClicker.UI/publish/
